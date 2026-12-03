@@ -196,7 +196,7 @@
 
 <section id="x5" class="x5sec" style="display:grid;gap:22px;margin-top:10px">
 <header><div class="eyebrow">Used BMW X5 xDrive45e / xDrive50e / CarMax asking prices</div><h2 style="font-size:1.8rem;font-weight:700">CarMax X5 Plug-in Price Points</h2>
-<p class="sub">20 CarMax listings of the X5 plug-in hybrid (2021 to 2025), typed in from CarMax app screenshots on Nov 11, 2026 from the search "Used Large, Midsize and Very Large 2021-2025 Plug-in" (23 matches; 20 captured). Every car here is a CarMax car, so this page shows how CarMax prices an X5 by year and miles. It cannot measure a CarMax premium the way the X3 page does, because there are no non-CarMax X5 prices alongside to compare with.</p>
+<p class="sub">20 CarMax listings of the X5 plug-in hybrid (2021 to 2025), typed in from CarMax app screenshots on Nov 11, 2026 from the search "Used Large, Midsize and Very Large 2021-2025 Plug-in" (23 matches; 20 captured), plus one 2022 added on Dec 3, 2026. Every car here is a CarMax car, so this page shows how CarMax prices an X5 by year and miles. It cannot measure a CarMax premium the way the X3 page does, because there are no non-CarMax X5 prices alongside to compare with.</p>
 <div class="sources"><span class="src"><b>CarMax</b> 20 listings</span><span class="src"><b>Not captured</b> color, packages, stock numbers, dealer reviews</span></div></header>
 <section class="grid2">
     <div class="panel" aria-labelledby="x5-model-h">
@@ -224,7 +224,7 @@
         </label>
       </form>
       <div class="result" id="x5-c-out" aria-live="polite"></div>
-      <p class="note">Shows where a CarMax X5 plug-in sits against the 20 below. Outside 2021 to 2025 and about 20k to 56k miles it is guessing.</p>
+      <p class="note">Shows where a CarMax X5 plug-in sits against the 21 below. Outside 2021 to 2025 and about 20k to 56k miles it is guessing.</p>
     </div>
   </section>
 
@@ -236,7 +236,7 @@
   </section>
 
   <section aria-labelledby="x5-list-h" style="display:grid;gap:12px">
-    <h2 id="x5-list-h">All 20 listings</h2>
+    <h2 id="x5-list-h">All 21 listings</h2>
     <div class="table-box">
       <table id="x5-tbl" class="narrow">
         <thead><tr>
@@ -343,7 +343,7 @@ const RAW = [
 [2021,28998,30657,38548,"San Diego, CA",2185,"good",82,"Blue","MK","CarMax Kearny Mesa",455613434,279062,29998,70172230,1999],
 [2021,29878,27580,38510,"Bluffton, SC",417,"high",32,"White","E","Hilton Head BMW",460082564,291776,29990],
 [2021,29980,26704,37641,"Costa Mesa, CA",2203,"over",27,"Black","MPECK","Carbeeco",460543923,447001,29980],
-[2021,29998,29004,49239,"Glen Allen, VA",61,"fair",4,"Blue","PECKD","CarMax West Broad",462504292,275159,null,28967399,0],
+[2021,29998,29004,49239,"Glen Allen, VA",61,"fair",4,"Blue","PECKD","CarMax West Broad",462504292,275159,null,28967399,0,null,null,"VIN 5UXTS1C04M9E50259"],
 [2021,30990,30537,31595,"Portland, OR",2297,"fair",null,"Blue","MC","D&C Motor Company",462861903,326751,null],
 [2021,30998,null,34378,"Puyallup, WA",2287,"",null,"Blue","PECD","CarMax Puyallup",null,null,30998,70287943,-1],
 [2021,31180,31265,22288,"Bellevue, WA",2272,"fair",47,"Gray","PECK","J&A Auto Sales",458716701,439239,31180],
@@ -373,7 +373,8 @@ const DEC3 = {
   457098613:[23772,"CarGurus"], 461726485:[25900,"Cars.com"], 460244323:[24764,"Cars.com"], 452582163:[21407,"Cars.com"],
   460368989:[25022,"Carfax"], 454263726:[25415,"Carfax"], 461255538:[21790,"Carfax"], 449788141:[18084,"Carfax"],
   448752491:[27659,"Carfax"], 460161019:[23835,"Carfax"], 458371480:[20145,"Carfax"], 456581986:[23685,"Carfax"],
-  429699589:[21250,"Carfax"], 459509208:[19047,"Carfax"], 454552568:[28995,"CarStory"]
+  429699589:[21250,"Carfax"], 459509208:[19047,"Carfax"], 454552568:[28995,"CarStory"],
+  462504292:[26998,"CarMax"]
 };
 const PREV = "Oct 29", CHECK = "Dec 3";
 
@@ -740,7 +741,8 @@ const RAW = [
 [2021,"xDrive45e",20000,37998,38998,299,"GA","Price drop"],
 [2023,"xDrive45e",37000,43998,44998,null,"Norwood, MA","On hold (pickup store), price drop"],
 [2021,"xDrive45e",33000,37998,null,499,"MI",""],
-[2023,"xDrive45e",37000,44998,null,699,"TN",""]
+[2023,"xDrive45e",37000,44998,null,699,"TN",""],
+[2022,"xDrive45e",54000,35998,null,null,"CarMax (store not noted)","Added Dec 3: carmax.com/car/29316790"]
 ];
 const cars = RAW.map((r, i) => ({ i, y: r[0], trim: r[1], mi: r[2], price: r[3], was: r[4], ship: r[5], loc: r[6], note: r[7] }));
 const money = v => v == null ? "" : "$" + Math.round(v).toLocaleString("en-US");
@@ -762,7 +764,7 @@ const rmse = Math.sqrt(cars.reduce((s, c) => s + (c.price - predict(B, c.y, c.mi
 const mean = cars.reduce((s, c) => s + c.price, 0) / cars.length;
 const R2 = 1 - cars.reduce((s, c) => s + (c.price - predict(B, c.y, c.mi)) ** 2, 0) / cars.reduce((s, c) => s + (c.price - mean) ** 2, 0);
 const sorted = cars.map(c => c.price).sort((a, b) => a - b);
-const median = (sorted[9] + sorted[10]) / 2;
+const median = sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
 const VERDICTS = [{ key: "great", label: "Cheap for CarMax", min: 8 }, { key: "good", label: "Below norm", min: 3 }, { key: "fair", label: "At norm", min: -3 }, { key: "high", label: "Above norm", min: -8 }, { key: "over", label: "Pricey for CarMax", min: -Infinity }];
 const verdictFor = p => VERDICTS.find(v => p >= v.min);
 cars.forEach(c => { c.fair = predict(B, c.y, c.mi); c.pct = (c.fair - c.price) / c.fair * 100; c.v = verdictFor(c.pct); c.allin = c.ship == null ? null : c.price + c.ship; });
